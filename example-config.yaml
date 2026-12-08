@@ -1,0 +1,49 @@
+timezone: Europe/Warsaw
+user_agent: "korki-gliwice/0.1 (projekt prywatny; kontakt: twoj@email)"
+
+route:
+  id: dom-praca
+  name: "Dom → Praca"
+  origin: { lat: 0.0, lon: 0.0 }
+  destination: { lat: 0.0, lon: 0.0 }
+
+segments:
+  - id: skrzyzowanie-1
+    name: "Skrzyżowanie X / Y"
+    origin: { lat: 0.0, lon: 0.0 }       # ~300–500 m przed skrzyżowaniem
+    destination: { lat: 0.0, lon: 0.0 }  # tuż za skrzyżowaniem
+    camera_id: its-0
+
+cameras:
+  - id: its-0
+    name: "Skrzyżowanie X / Y"
+    its_cam_id: 0        # camId z API ITS Gliwice (GetMapObjects)
+    zones: []
+
+schedule:
+  active_days: [mon, tue, wed, thu, fri]
+  intense_window: { from: "06:00", to: "09:00" }
+  night: { from: "22:00", to: "05:00" }   # w nocy nic nie pobieramy
+  travel_time_interval_s: { intense: 120, normal: 900 }
+  # ITS: co ile sprawdzać, czy jest nowa klatka (kamera odświeża się co ~5 min).
+  # normal: null = poza oknem intensywnym nie łączymy się z ITS (tak zadeklarowano w mailu do ZDM).
+  snapshot_interval_s: { intense: 60, normal: null }
+
+detection:
+  model: yolo11n.onnx
+  classes: [car, motorcycle, bus, truck]
+  min_confidence: 0.35
+  min_brightness: 40
+
+retention:
+  snapshots_dir: data/snapshots     # na Pi: /tmp/snapshots (tmpfs)
+  snapshots_max_per_camera: 30
+  snapshots_days: 3
+  metrics_days: 365
+
+view_check:
+  reference_dir: data/reference
+  min_ssim: 0.25   # podobieństwo map krawędzi; ten sam kadr ~0.9, obrót ~0.1
+
+storage:
+  db_path: data/korki.db

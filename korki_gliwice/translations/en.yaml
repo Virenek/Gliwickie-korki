@@ -1,0 +1,4 @@
+configuration:
+  contact:
+    name: User-Agent contact
+    description: E-mail added to the User-Agent header of requests to ITS Gliwice. Optional.

@@ -1,0 +1,4 @@
+configuration:
+  contact:
+    name: Kontakt w User-Agent
+    description: Adres e-mail dopisywany do nagłówka User-Agent zapytań do ITS Gliwice (zgodnie z mailem do ZDM). Opcjonalny.

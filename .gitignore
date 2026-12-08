@@ -1,0 +1,15 @@
+# prywatne dane użytkownika (lokalizacja domu, sekrety)
+/config.yaml
+.env
+/data/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# modele
+*.onnx
+*.pt
+
+# notatki robocze: tylko lokalnie
+/.scratch/
